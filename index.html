@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="theme-color" content="#1a2e22" />
+    
+    <!-- PWA & Favicons -->
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" type="image/png" href="https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/flower/default/24px.svg" />
+    <link rel="apple-touch-icon" href="https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/flower/default/24px.svg" />
+
+    <!-- SEO Meta Tags -->
+    <title>FloraCode — Цифровой переводчик языка цветов</title>
+    <meta name="description" content="Перевод текстовых смыслов в флористические композиции по техническому стандарту 2.1" />
+    <meta property="og:title" content="FloraCode — Floriography OS" />
+    <meta property="og:description" content="Зашифруйте ваши чувства в букете. Цифровой стандарт языка цветов." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;800;900&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --flora-dark: #1a2e22;
+      }
+      body {
+        background-color: #0f1a14;
+        background-image: 
+          radial-gradient(circle at 50% 50%, #1a2e22 0%, #0f1a14 100%),
+          url('https://www.transparenttextures.com/patterns/stardust.png'); /* Subtle grain */
+        overflow: hidden;
+        height: 100vh;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Inter', sans-serif;
+      }
+      #root {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      
+      .page-transition {
+        animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      @keyframes slideUp {
+        from { transform: translateY(20px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+      }
+      
+      .mobile-scroll::-webkit-scrollbar {
+        width: 0px;
+      }
+      
+      .glass {
+        background: rgba(255, 255, 255, 0.88);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+      }
+
+      /* Splash screen styles */
+      #splash {
+        position: fixed;
+        inset: 0;
+        background: var(--flora-dark);
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.6s;
+      }
+      #splash.hidden {
+        opacity: 0;
+        visibility: hidden;
+      }
+      
+      .splash-logo {
+        animation: logoEntrance 1s ease-out forwards;
+      }
+      @keyframes logoEntrance {
+        0% { transform: scale(0.8) rotate(-10deg); opacity: 0; }
+        100% { transform: scale(1) rotate(0deg); opacity: 1; }
+      }
+    </style>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              serif: ['"Playfair Display"', 'serif'],
+              sans: ['Inter', 'sans-serif'],
+            },
+            colors: {
+              flora: {
+                dark: '#1a2e22',
+                green: '#2d4a3e',
+                light: '#f4f7f5',
+                accent: '#d4a373',
+                red: '#9b2226',
+                yellow: '#e9c46a',
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <script type="importmap">
+    {
+      "imports": {
+        "react": "https://esm.sh/react@^19.2.4",
+        "react/": "https://esm.sh/react@^19.2.4/",
+        "lucide-react": "https://esm.sh/lucide-react@^0.563.0",
+        "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+        "react-qr-code": "https://esm.sh/react-qr-code@^2.0.18",
+        "@google/genai": "https://esm.sh/@google/genai@^1.38.0"
+      }
+    }
+    </script>
+  <link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="splash">
+      <div class="flex flex-col items-center splash-logo text-white">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" style="color: #d4a373; margin-bottom: 24px;">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/>
+          <path d="M12 8v4"/><path d="M12 16h.01"/>
+        </svg>
+        <h1 style="font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; font-style: italic; letter-spacing: 0.05em;">FloraCode</h1>
+        <div style="width: 32px; height: 1px; background: rgba(212, 163, 115, 0.4); margin: 12px 0;"></div>
+        <p style="font-size: 9px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.4em; color: rgba(255,255,255,0.5);">Floriography OS 2.1</p>
+      </div>
+    </div>
+    
+    <div id="root"></div>
+
+    <script>
+      window.addEventListener('load', () => {
+        // Splash screen dismissal
+        setTimeout(() => {
+          const splash = document.getElementById('splash');
+          splash.classList.add('hidden');
+        }, 1500);
+
+        // Service Worker Registration for PWA features
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.register('./sw.js').catch(err => {
+            console.log('SW registration skipped in development');
+          });
+        }
+      });
+    </script>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
