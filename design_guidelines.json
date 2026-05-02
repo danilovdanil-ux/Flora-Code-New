@@ -1,0 +1,90 @@
+{
+  "theme": "Light",
+  "archetype": "Archetype 1: Organic & Earthy (Botanical Editorial variant)",
+  "typography": {
+    "headings": {
+      "fontFamily": "Playfair Display, serif",
+      "weights": ["400", "500", "700"],
+      "usage": "H1, H2, H3, large expressive numbers. Never use Inter or sans-serif for headings.",
+      "styles": "Tight tracking for large sizes (tracking-tight)."
+    },
+    "body": {
+      "fontFamily": "Outfit, sans-serif",
+      "weights": ["300", "400", "500"],
+      "usage": "Body text, labels, button text, form inputs.",
+      "styles": "Loose leading (leading-relaxed) for descriptions."
+    },
+    "accent": {
+      "fontFamily": "Cormorant Garamond, serif",
+      "usage": "Overlines, poetic quotes, botanical names (italicized)."
+    }
+  },
+  "colors": {
+    "background": "#F9F6F0",
+    "surface": "#F2EFE9",
+    "primary": "#1A3624",
+    "primary_hover": "#2C4C38",
+    "accent_rose": "#D19E92",
+    "accent_terracotta": "#C05746",
+    "accent_sage": "#8A9A86",
+    "text_primary": "#1A2E24",
+    "text_secondary": "#6B6D66",
+    "border": "rgba(26, 54, 36, 0.15)"
+  },
+  "layout": {
+    "strategy": "Generous Spacing & Editorial Grids",
+    "spacing": "p-6 to p-24. Containers must have ample breathing room.",
+    "grids": "Use 'Tetris' grid (asymmetrical bento) for the Bouquet Result page (large image spanning 2 rows, smaller plant cards around it).",
+    "alignment": "Left-align paragraphs and forms. Center-align hero titles only if it serves the poetic structure."
+  },
+  "surfaces": {
+    "header": "Crystal Glass: backdrop-blur-xl bg-[#F9F6F0]/80, 1px delicate bottom border border-[#1A3624]/10.",
+    "cards": "Flat solid surfaces (bg-[#F2EFE9] or white) with 1px border border-[#1A3624]/10. No heavy shadows. Add texture overlay or fine-art canvas feel if possible.",
+    "inputs": "Soft rectangular, rounded-md, 1px border. Focus ring in #8A9A86 or #1A3624."
+  },
+  "components": {
+    "buttons": "Rounded-md. Primary: bg-[#1A3624] text-white hover:bg-[#2C4C38]. Secondary: border border-[#1A3624] text-[#1A3624] hover:bg-[#F2EFE9].",
+    "slider": "Visual slider for bouquet size. Override Shadcn default with an elegant #1A3624 thumb and #8A9A86 track.",
+    "cards_botanical": "Use for the 'Plant List'. Must look like small botanical illustration cards: image on top (or left), elegant serif title, sans-serif meaning.",
+    "forms": "Use Shadcn Form, Input, Textarea, Select, Slider, Accordion (for advanced settings). Do not build from scratch."
+  },
+  "motion": {
+    "hover": "Smooth color transitions (duration-300). Slight lift (-translate-y-1) for botanical cards.",
+    "entrance": "Staggered fade-up for plant cards and poetic description. Use Framer Motion."
+  },
+  "icons": {
+    "library": "lucide-react (stroke-width 1.5 for elegance) or @phosphor-icons/react (light/thin variants)."
+  },
+  "images": [
+    {
+      "category": "hero_background",
+      "url": "https://images.unsplash.com/photo-1490750967868-88cb4ecb07cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80",
+      "description": "Macro floral/botanical shot for the landing page hero background. Apply a light overlay (bg-[#F9F6F0]/40) so the dark serif text is readable."
+    },
+    {
+      "category": "bouquet_preview",
+      "url": "https://images.unsplash.com/photo-1563241527-3004b7be0ffd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+      "description": "High-end studio bouquet preview for the Result Page. Should occupy a prominent, large area (col-span-full md:col-span-8 row-span-2)."
+    },
+    {
+      "category": "plant_placeholder",
+      "url": "https://images.unsplash.com/photo-1613539246066-78db6ec47330?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+      "description": "Placeholder for individual flower/plant cards in the botanical list."
+    },
+    {
+      "category": "texture_overlay",
+      "url": "https://images.unsplash.com/photo-1601662528567-526cd06f6582?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80",
+      "description": "Subtle paper/canvas texture to blend with backgrounds for the 'Old Money / Literary' feel."
+    }
+  ],
+  "instructions_to_main_agent": [
+    "Build a hybrid fullstack app with a strong poetic, botanical editorial feel. NEVER use purple gradients or standard SaaS Inter/Roboto fonts.",
+    "Import Playfair Display, Outfit, and Cormorant Garamond via Google Fonts.",
+    "Implement the 'Хочу букет' mode with a large, airy textarea (150 chars limit), a highly visual size slider, and Shadcn Select dropdowns for style and tone.",
+    "Put extra settings (shape, palette, packaging, region) inside a Shadcn Accordion so they don't clutter the initial view.",
+    "Implement the 'Флорист' mode as a clean, structured input area for inventory.",
+    "The Output 'Букет' page must be visually stunning: use the 'Tetris' bento grid. The poetic AI description should use generous line-height and serif font. Plant cards must look like vintage botanical index cards.",
+    "Add a QR Code payment module (demo 250 rubles) clearly visible on the Result page.",
+    "Ensure all interactive elements have data-testid attributes for testing."
+  ]
+}
