@@ -128,6 +128,9 @@ export default function BouquetResult() {
                 <p className="font-serif-italic" style={{ color: "var(--text-soft)" }}>
                   Превью студийного качества генерируется AI
                 </p>
+                <p className="text-xs mt-2" style={{ color: "var(--sage)" }}>
+                  Обычно 30–60 секунд
+                </p>
                 <button
                   type="button"
                   onClick={generatePreview}
